@@ -1,0 +1,8 @@
+# Confirmed 2027 sponsors — add entries here as pledges are signed.
+# While empty ([]), the 2026 Berlin & Vienna track-record callout and 2027 sponsor inquiry button render cleanly.
+#
+# Example:
+# - name: "Sponsor Name"
+#   logo: "/img/sponsors/sponsor.svg"
+#   url: "https://example.com/"
+[]

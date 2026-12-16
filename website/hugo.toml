@@ -1,0 +1,68 @@
+baseURL = "https://scverse.org/proteomics2027/"
+languageCode = "en-us"
+title = "scverse × Proteomics 2027"
+
+# ─── Event identity ──────────────────────────────────────────────────────────
+[params]
+  eventName     = "scverse × Proteomics 2027"
+  eventSeries   = "scverse Community Event · Edition 2"
+  eventTagline  = "Mornings for learning, afternoons for designing solutions together—uniting LC-MS and spatial proteomics around open Python tools and the HUPO-PSI AnnData/MuData standard."
+  eventDates    = "Mon 24 – Wed 26 May 2027"
+  eventStart    = "2027-05-24"
+  eventEnd      = "2027-05-26"
+  eventLocation = "Berlin, Germany"
+  venueName     = "Max Delbrück Center (MDC)"
+  venueMapURL   = "https://www.mdc-berlin.de/"
+
+  costSummary   = "Free to attend · 50–60 in-person seats · ~15 need-ranked travel grants"
+  costHeadline  = "Free to attend"
+  grantsNote    = "No registration fees · ~15 need-ranked travel grants"
+  formatSummary = "3 full days in person · Lectures, 3 parallel hands-on workshop rooms & hacking workstreams"
+
+  workstreamDeadline     = "1 March 2027"
+  applicationDeadline    = "14 March 2027"
+  acceptanceNotification = "21 March 2027"
+
+  heroImage     = ""
+  heroVideo     = ""
+  heroSwirl     = "/img/hero/newswirl.png"
+
+  calendarURL   = ""
+  githubRepo    = "https://github.com/scverse/proteomics2027"
+  contactEmail  = "jose.nimo@scverse.org"
+  zulipChannel  = "https://scverse.zulipchat.com/"
+  linkedinURL   = "https://www.linkedin.com/company/scverse/"
+
+  previousSponsorsNote = "Building on our 2026 Berlin and Vienna scverse proteomics hackathons—supported by Chan Zuckerberg Initiative (CZI), 10x Genomics, Thermo Fisher Scientific, Pfizer, Proteintech Genomics, Lamin Labs, Aptila Biotech, and IonOpticks. 100% of 2027 sponsorship keeps attendance free and funds PhD/postdoc travel grants."
+  sponsorInquiryURL    = "mailto:jose.nimo@scverse.org?subject=Sponsoring%20scverse%20x%20Proteomics%202027"
+
+  # Primary call-to-action button (Luma application — replace URL with live Luma link before 5 Jan launch)
+  [params.cta]
+    label        = "Apply to attend (by 14 Mar)"
+    url          = "#contact"
+    openDate     = "2027-01-05"
+    closeDate    = "2027-03-14"
+    preOpenLabel = "Applications open 5 Jan 2027"
+    closedLabel  = "Applications closed (14 Mar)"
+    closedUrl    = "#schedule"
+
+  # Secondary call-to-action button (EuBIC-style GitHub Discussions workstream call)
+  [params.secondaryCta]
+    label        = "Propose / vote on workstreams"
+    url          = "https://github.com/scverse/proteomics2027/discussions/categories/workstream-proposals"
+    openDate     = "2027-01-05"
+    closeDate    = "2027-03-01"
+    preOpenLabel = "Workstream call opens 5 Jan"
+    closedLabel  = "Explore selected workstreams"
+    closedUrl    = "#workstreams"
+
+# ─── scverse brand palette (uniting core scverse indigo with spatial/MS teal) ─
+  [params.theme]
+    accent        = "#262fb5"
+    accentDark    = "#1a2180"
+    gradientStart = "#5c67ff"
+    gradientEnd   = "#34d399"
+    highlight     = "#6ee7b7"
+
+[markup.goldmark.renderer]
+  unsafe = true

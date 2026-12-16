@@ -1,0 +1,10 @@
+# Host & community organisations
+- name: "Max Delbrück Center (MDC)"
+  logo: "/img/partners/MDC_logo_V1_RGB-blau.png"
+  url: "https://www.mdc-berlin.de/"
+  blurb: "Host institution, Berlin"
+
+- name: "scverse"
+  logo: "/img/logo/scverse_symbol.svg"
+  url: "https://scverse.org/"
+  blurb: "Open-source omics Python ecosystem"

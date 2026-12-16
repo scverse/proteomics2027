@@ -1,0 +1,9 @@
+# Organisers grouped by role.
+# Add confirmed LC-MS and Imaging Spatial Pillar Leads once confirmed (Task #16).
+groups:
+  - name: "Organizing & Program Team"
+    members:
+      - name: "Jose Nimo"
+        affiliation: "Max Delbrück Center (MDC-BIMSB) / scverse"
+        github: "josenimo"
+        website: ""

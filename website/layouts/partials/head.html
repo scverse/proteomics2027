@@ -1,4 +1,4 @@
-{{ $styles := resources.Get "scss/main.scss" | toCSS | minify }}
+{{ $styles := resources.Get "css/main.css" | minify }}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
@@ -23,32 +23,23 @@
 
 {{ template "_internal/opengraph.html" . }}
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "name": {{ .Site.Params.eventName | jsonify }},
-  "description": {{ (.Description | default .Site.Params.eventTagline) | jsonify }},
-  "startDate": {{ .Site.Params.eventStart | jsonify }},
-  "endDate": {{ .Site.Params.eventEnd | jsonify }},
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "isAccessibleForFree": true,
-  "url": {{ .Site.BaseURL | jsonify }},
-  "image": [{{ ("img/logo/scverse_symbol.svg" | absURL) | jsonify }}],
-  "location": {
-    "@type": "Place",
-    "name": {{ .Site.Params.venueName | jsonify }},
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Berlin",
-      "addressCountry": "DE"
-    }
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "scverse",
-    "url": "https://scverse.org"
-  }
-}
-</script>
+{{ $jsonld := dict
+  "@context" "https://schema.org"
+  "@type" "Event"
+  "name" .Site.Params.eventName
+  "description" (.Description | default .Site.Params.eventTagline)
+  "startDate" .Site.Params.eventStart
+  "endDate" .Site.Params.eventEnd
+  "eventStatus" "https://schema.org/EventScheduled"
+  "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+  "isAccessibleForFree" true
+  "url" .Site.BaseURL
+  "image" (slice ("img/logo/scverse_symbol.svg" | absURL))
+  "location" (dict
+    "@type" "Place"
+    "name" .Site.Params.venueName
+    "address" (dict "@type" "PostalAddress" "addressLocality" "Berlin" "addressCountry" "DE")
+  )
+  "organizer" (dict "@type" "Organization" "name" "scverse" "url" "https://scverse.org")
+}}
+<script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>

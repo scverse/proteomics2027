@@ -1,0 +1,11 @@
+# Selected workstreams appear as cards below the open-call intro once announced on 8 March 2027.
+# Keep empty ([]) during the open call (5 Jan – 7 Mar 2027); the open-call instructions in
+# content/workstreams_intro.md still render automatically.
+#
+# Schema example for 8 March 2027:
+# - title: "HUPO-PSI AnnData/MuData Converters & Validator"
+#   pillar: "Cross-Pillar / Standards"
+#   description: "Implement and validate search-engine converters against the HUPO-PSI specification."
+#   lead_name: "First Last"
+#   lead_github: "githubhandle"
+[]
