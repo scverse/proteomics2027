@@ -1,0 +1,106 @@
+title: "[Workstream]: "
+labels:
+  - workstream-proposal
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a workstream for **scverse × Proteomics 2027** (Mon 24 – Wed 26 May 2027, Max Delbrück Center, Berlin)!
+        Before submitting, please read [`WORKSTREAM_GUIDELINES.md`](https://github.com/scverse/proteomics2027/blob/main/WORKSTREAM_GUIDELINES.md).
+        Proposals and community upvotes (`▲`) are open **5 January – 1 March 2027**; selected workstreams are announced **8 March 2027**.
+
+  - type: dropdown
+    id: pillar
+    attributes:
+      label: Primary Pillar / Focus
+      description: "Which part of the proteomics ecosystem does this workstream primarily target? (There is no rigid quota per pillar—pick the closest fit.)"
+      options:
+        - "LC-MS & Affinity Proteomics (bulk, single-cell, spatially resolved LC-MS / DVP)"
+        - "Imaging-Based Spatial Proteomics (multiplexed IF, IMC/MIBI, MALDI-MSI)"
+        - "Cross-Pillar / Data Standards & Multi-Omics Integration (AnnData / MuData / SpatialData)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: abstract
+    attributes:
+      label: Abstract (up to 200 words)
+      description: "Describe the problem, the concrete goal of the workstream, and why it is well suited for a 3-day collaborative community sprint."
+      placeholder: "What gap in the Python / scverse proteomics ecosystem does this solve, and who benefits?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan
+    attributes:
+      label: Day-by-Day Plan, Minimum Viable Deliverable & Follow-Up
+      description: "Outline preparation before Berlin, realistic chunks for Days 1–3 (naming a concrete Minimum Viable Deliverable achievable by Wednesday afternoon), and where the work lives afterwards."
+      value: |
+        **Before Berlin (by 26 April 2027):**
+        - 
+
+        **Day 1 (Mon 24 May — align, onboard & first slice):**
+        - 
+
+        **Day 2 (Tue 25 May — build & iterate):**
+        - 
+
+        **Day 3 (Wed 26 May — tests, PRs, demo & BioHackrXiv report section):**
+        - 
+
+        **Minimum Viable Deliverable (what is demoable/mergeable even if we only finish the core slice):**
+        - 
+
+        **After Berlin (upstream repo, HUPO-PSI spec, or scverse proteomics working group follow-up):**
+        - 
+    validations:
+      required: true
+
+  - type: textarea
+    id: domain_tasks
+    attributes:
+      label: Domain-Expert Tasks (for proteomics / spatial researchers newer to Python packaging)
+      description: "List 2–4 concrete tasks where proteomics, experimental, or biological domain expertise matters more than software-engineering experience."
+      value: |
+        - Curating / verifying metadata fields or biological ground-truth annotations: ...
+        - Stress-testing edge cases & biological plausibility on real datasets: ...
+        - Reviewing tutorial clarity / documentation from an experimentalist's perspective: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: tech_and_data
+    attributes:
+      label: Technical Stack, Target Repositories & Cleared Public Datasets
+      description: "List languages, existing open-source packages/repos you will build on, and public/cleared datasets (with PRIDE, MassIVE, BioImage Archive, or Zenodo accessions/DOIs)."
+      value: |
+        - **Languages:** Python (plus R/Rust/etc. if bridging)
+        - **Target packages / repos:** (e.g. HUPO-PSI/AnnData-Proteomics-Spec, alphapepttools, proteopy, msmu, APB2, spatialdata-io, squidpy, napari...)
+        - **Cleared public datasets (accessions/DOIs) + small test subset plan:** 
+        - **Permissive open-source license:** (e.g. BSD-3-Clause / MIT)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: commitment
+    attributes:
+      label: Workstream Leader Commitments
+      description: "If this workstream is selected on 8 March 2027, the proposer(s) commit to:"
+      options:
+        - label: "I (or a named co-lead) will register and attend all 3 days in person in Berlin (24–26 May 2027) to lead and mentor the team."
+          required: true
+        - label: "We will prepare a locked reproducible environment (`pixi` or `uv`) and a small, publicly cleared test dataset by 26 April 2027."
+          required: true
+        - label: "We will write our workstream's section of the joint BioHackrXiv report (drafting starts Day 3 afternoon) and follow the scverse Code of Conduct."
+          required: true
+
+  - type: textarea
+    id: contact
+    attributes:
+      label: Proposer(s) & Contact Information
+      description: "Name(s), affiliation(s), GitHub handle(s), and email."
+      value: |
+        - **Lead proposer:** Name · Affiliation · @github-handle · email@institution.org
+        - **Co-lead(s) (optional):** 
+    validations:
+      required: true
