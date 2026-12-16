@@ -11,6 +11,8 @@ title = "scverse × proteomics 2027"
   eventStart    = "2027-05-24"
   eventEnd      = "2027-05-26"
   eventLocation = "Berlin, Germany"
+  # Pre-launch banner. Delete this line on 5 Jan 2027 launch day.
+  draftNotice   = "Draft page. Details may still change. Applications and the workstream call open on 5 January 2027."
   venueName     = "Max Delbrück Center (MDC)"
   venueMapURL   = "https://www.mdc-berlin.de/"
 

@@ -1,6 +1,7 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="site-nav">
+  {{ with .Site.Params.draftNotice }}<div class="draft-banner" role="note">{{ . }}</div>{{ end }}
   <div class="container">
     <nav class="navbar navbar-expand-lg" aria-label="Primary">
 
