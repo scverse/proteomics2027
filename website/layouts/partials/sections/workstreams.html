@@ -1,0 +1,48 @@
+{{ $intro := site.GetPage "workstreams_intro" }}
+{{ $items := hugo.Data.workstreams }}
+{{ if or $items $intro }}
+<section id="workstreams" class="section section--alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-label">EuBIC-MS style open call &amp; collaborative sprints</p>
+      <h2 class="section-title">Workstreams</h2>
+    </div>
+
+    {{ with $intro }}
+      <div class="section-intro section-body mb-4">
+        {{ .Content }}
+      </div>
+    {{ end }}
+
+    {{ with $items }}
+      <div class="workstreams-grid mt-4">
+        {{ range . }}
+          <article class="workstream-card">
+            {{ with .pillar }}
+              <span class="pillar-chip">{{ . }}</span>
+            {{ end }}
+            <h3 class="workstream-card__title">{{ .title }}</h3>
+            <p class="workstream-card__desc">{{ .description }}</p>
+            {{ if or .lead_name .lead_github }}
+              <div class="workstream-card__lead">
+                {{ if and .lead_github (not (strings.Contains .lead_github " ")) }}
+                  <img
+                    src="https://github.com/{{ .lead_github }}.png?size=48"
+                    alt=""
+                    loading="lazy"
+                    width="24"
+                    height="24"
+                  />
+                {{ end }}
+                <span>
+                  {{ if .lead_name }}{{ .lead_name }}{{ end }}{{ if and .lead_name .lead_github }} · {{ end }}{{ if .lead_github }}@{{ .lead_github }}{{ end }}
+                </span>
+              </div>
+            {{ end }}
+          </article>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

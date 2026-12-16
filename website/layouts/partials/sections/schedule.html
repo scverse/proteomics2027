@@ -1,0 +1,54 @@
+{{ $data := hugo.Data.schedule }}
+<section id="schedule" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-label">Programme</p>
+      <h2 class="section-title">Working Schedule</h2>
+      {{ with $data.note }}
+        <p class="section-subtitle">{{ . }}</p>
+      {{ end }}
+    </div>
+
+    {{ if and $data $data.days }}
+      <div class="schedule-tabs" role="tablist" aria-label="Event schedule days">
+        {{ range $i, $day := $data.days }}
+          <button
+            type="button"
+            id="tab-day-{{ $i }}"
+            class="schedule-tab"
+            role="tab"
+            aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+            tabindex="{{ if eq $i 0 }}0{{ else }}-1{{ end }}"
+            data-day="{{ $i }}"
+          >{{ $day.label }}</button>
+        {{ end }}
+      </div>
+
+      {{ range $i, $day := $data.days }}
+        <div
+          id="panel-day-{{ $i }}"
+          class="schedule-day"
+          role="tabpanel"
+          aria-labelledby="tab-day-{{ $i }}"
+          data-day="{{ $i }}"
+          {{ if eq $i 0 }}tabindex="0"{{ else }}hidden="until-found"{{ end }}
+        >
+          <div class="schedule-day__inner">
+            {{ if $day.date }}<p class="schedule-day__date">{{ $day.date }}</p>{{ end }}
+            {{ range $day.items }}
+              <div class="schedule-item">
+                <span class="schedule-item__time">{{ .time }}</span>
+                <div class="schedule-item__body">
+                  <span class="schedule-item__title">{{ .title }}</span>
+                  {{ with .type }}
+                    <span class="schedule-item__badge schedule-item__badge--{{ . }}">{{ . }}</span>
+                  {{ end }}
+                </div>
+              </div>
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>

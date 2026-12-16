@@ -1,0 +1,54 @@
+{{ $styles := resources.Get "scss/main.scss" | toCSS | minify }}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.eventTagline }}{{ end }}" />
+
+<link rel="icon" type="image/svg+xml" href="{{ "img/favicon/favicon.svg" | relURL }}" />
+<link rel="icon" type="image/png" href="{{ "img/favicon/favicon.png" | relURL }}" />
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous" />
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" />
+
+<style>
+  :root {
+    --accent:         {{ .Site.Params.theme.accent        | default "#262fb5" }};
+    --accent-dark:    {{ .Site.Params.theme.accentDark    | default "#1a2180" }};
+    --gradient-start: {{ .Site.Params.theme.gradientStart | default "#262fb5" }};
+    --gradient-end:   {{ .Site.Params.theme.gradientEnd   | default "#0ea5a4" }};
+    --highlight:      {{ .Site.Params.theme.highlight     | default "#5eead4" }};
+  }
+</style>
+
+{{ template "_internal/opengraph.html" . }}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ .Site.Params.eventName | jsonify }},
+  "description": {{ (.Description | default .Site.Params.eventTagline) | jsonify }},
+  "startDate": {{ .Site.Params.eventStart | jsonify }},
+  "endDate": {{ .Site.Params.eventEnd | jsonify }},
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "isAccessibleForFree": true,
+  "url": {{ .Site.BaseURL | jsonify }},
+  "image": [{{ ("img/logo/scverse_symbol.svg" | absURL) | jsonify }}],
+  "location": {
+    "@type": "Place",
+    "name": {{ .Site.Params.venueName | jsonify }},
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Berlin",
+      "addressCountry": "DE"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "scverse",
+    "url": "https://scverse.org"
+  }
+}
+</script>

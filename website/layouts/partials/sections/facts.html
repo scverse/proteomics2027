@@ -1,0 +1,87 @@
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="row gy-4">
+      <div class="col-12 col-lg-7">
+        <p class="section-label">About the event</p>
+        <h2 class="section-title mb-3">{{ .Site.Params.eventName }}</h2>
+        <div class="section-body">
+          {{ .Content }}
+        </div>
+        <div class="mt-4 d-flex flex-wrap gap-2">
+          {{ with .Site.Params.cta }}
+            <a
+              href="{{ .url }}"
+              class="btn-accent"
+              data-cta-role="apply"
+              {{ with .openDate }}data-open="{{ . }}"{{ end }}
+              {{ with .closeDate }}data-close="{{ . }}"{{ end }}
+              {{ with .preOpenLabel }}data-pre-label="{{ . }}"{{ end }}
+              {{ with .closedLabel }}data-closed-label="{{ . }}"{{ end }}
+              {{ with .closedUrl }}data-closed-url="{{ . }}"{{ end }}
+            >{{ .label }}</a>
+          {{ end }}
+          {{ with .Site.Params.secondaryCta }}
+            <a
+              href="{{ .url }}"
+              class="btn-outline-accent"
+              data-cta-role="propose"
+              {{ with .openDate }}data-open="{{ . }}"{{ end }}
+              {{ with .closeDate }}data-close="{{ . }}"{{ end }}
+              {{ with .preOpenLabel }}data-pre-label="{{ . }}"{{ end }}
+              {{ with .closedLabel }}data-closed-label="{{ . }}"{{ end }}
+              {{ with .closedUrl }}data-closed-url="{{ . }}"{{ end }}
+            >{{ .label }}</a>
+          {{ end }}
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <div class="facts-grid">
+          <div class="fact-card">
+            <div class="fact-card__icon"><i class="bi bi-calendar3" aria-hidden="true"></i></div>
+            <div class="fact-card__label">When</div>
+            <div class="fact-card__value">{{ .Site.Params.eventDates }}</div>
+            {{ with .Site.Params.formatSummary }}
+              <p class="fact-card__note">{{ . }}</p>
+            {{ end }}
+          </div>
+
+          <div class="fact-card">
+            <div class="fact-card__icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
+            <div class="fact-card__label">Where</div>
+            <div class="fact-card__value">
+              {{ .Site.Params.eventLocation }}
+              {{ with .Site.Params.venueName }}<br /><span class="fact-card__sub">{{ . }}</span>{{ end }}
+            </div>
+            {{ with .Site.Params.venueMapURL }}
+              <a href="{{ . }}" class="chip" target="_blank" rel="noopener">
+                <i class="bi bi-pin-map" aria-hidden="true"></i> View venue
+              </a>
+            {{ end }}
+          </div>
+
+          <div class="fact-card">
+            <div class="fact-card__icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></div>
+            <div class="fact-card__label">Attendance &amp; Grants</div>
+            <div class="fact-card__value">
+              {{ .Site.Params.costHeadline | default "Free to attend" }}
+              {{ with .Site.Params.grantsNote }}<br /><span class="fact-card__sub">{{ . }}</span>{{ end }}
+            </div>
+          </div>
+
+          {{ if or .Site.Params.applicationDeadline .Site.Params.workstreamDeadline }}
+            <div class="fact-card">
+              <div class="fact-card__icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></div>
+              <div class="fact-card__label">Key Deadlines</div>
+              <div class="fact-card__value">
+                {{ with .Site.Params.workstreamDeadline }}Workstreams: {{ . }}<br />{{ end }}
+                {{ with .Site.Params.applicationDeadline }}Apply: {{ . }}{{ end }}
+                {{ with .Site.Params.acceptanceNotification }}<br /><span class="fact-card__sub">Decisions: {{ . }}</span>{{ end }}
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

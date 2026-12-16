@@ -1,0 +1,52 @@
+{{ if or hugo.Data.partners hugo.Data.sponsors .Site.Params.previousSponsorsNote }}
+<section id="partners" class="section">
+  <div class="section-inner">
+    <div class="partners-sponsors-grid">
+
+      {{ with hugo.Data.partners }}
+      <div class="partners-sponsors-col">
+        <div class="section-header">
+          <p class="section-label">Host &amp; community</p>
+          <h2 class="section-title">Partners</h2>
+        </div>
+        <div class="partners-grid">
+          {{ range . }}
+            <a href="{{ .url }}" class="partner-item" target="_blank" rel="noopener">
+              <img src="{{ .logo | strings.TrimPrefix "/" | relURL }}" alt="{{ .name }}" loading="lazy" />
+              {{ with .blurb }}<p class="partner-item__blurb">{{ . }}</p>{{ end }}
+            </a>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+
+      <div class="partners-sponsors-col">
+        <div class="section-header">
+          <p class="section-label">Keeping participation free &amp; funding travel grants</p>
+          <h2 class="section-title">Sponsors</h2>
+        </div>
+
+        {{ with hugo.Data.sponsors }}
+          <div class="sponsors-grid mb-4">
+            {{ range . }}
+              <a href="{{ .url }}" class="sponsor-item" target="_blank" rel="noopener">
+                <img src="{{ .logo | strings.TrimPrefix "/" | relURL }}" alt="{{ .name }}" loading="lazy" />
+              </a>
+            {{ end }}
+          </div>
+        {{ end }}
+
+        {{ with .Site.Params.previousSponsorsNote }}
+          <div class="sponsor-callout">
+            <p class="sponsor-callout__text">{{ . }}</p>
+            {{ with $.Site.Params.sponsorInquiryURL }}
+              <a href="{{ . }}" class="btn-outline-accent btn-sm-accent">Support the 2027 edition</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+
+    </div>
+  </div>
+</section>
+{{ end }}
