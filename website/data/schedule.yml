@@ -1,10 +1,10 @@
 # Working 3-day schedule (Option C from approved design).
 # Speakers, room assignments, and flash talks are finalized on 16 April 2027.
-note: "Working schedule — speakers, flash talks, and exact room assignments published 16 April 2027."
+note: "Working schedule: speakers, flash talks, and exact room assignments published 16 April 2027."
 
 days:
   - label: "Mon 24 May · Day 1"
-    date: "Monday 24 May 2027 — Learn & form teams"
+    date: "Monday 24 May 2027 · Learn & form teams"
     items:
       - time: "09:00"
         title: "Welcome & plenary introductions (LC-MS, imaging spatial proteomics, AnnData/MuData & SpatialData standards)"
@@ -29,7 +29,7 @@ days:
         type: "social"
 
   - label: "Tue 25 May · Day 2"
-    date: "Tuesday 25 May 2027 — Build & cross-pollinate"
+    date: "Tuesday 25 May 2027 · Build & cross-pollinate"
     items:
       - time: "09:00"
         title: "Team stand-ups: review progress & cross-team questions"
@@ -57,7 +57,7 @@ days:
         type: "social"
 
   - label: "Wed 26 May · Day 3"
-    date: "Wednesday 26 May 2027 — Polish, demo & report"
+    date: "Wednesday 26 May 2027 · Polish, demo & report"
     items:
       - time: "09:00"
         title: "Team stand-ups: final-day check-in"

@@ -231,10 +231,8 @@ h1,h2,h3,h4,h5,h6 {
   letter-spacing:-.03em;
   line-height:1;
   margin-bottom:1.5rem;
-  background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent}
+  color:#fff;
+  text-shadow:0 2px 24px rgba(10,10,26,.6)}
 .hero__meta {
   font-size:clamp(1rem,2.5vw,1.5rem);
   font-weight:400;

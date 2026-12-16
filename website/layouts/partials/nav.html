@@ -32,6 +32,7 @@
           {{ if hugo.Data.schedule }}<li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>{{ end }}
           <li class="nav-item"><a class="nav-link" href="#organisers">Organisers</a></li>
           <li class="nav-item"><a class="nav-link" href="#partners">Sponsors</a></li>
+          {{ if site.GetPage "faq" }}<li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>{{ end }}
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           {{ with .Site.Params.cta }}
             <li class="nav-item">
