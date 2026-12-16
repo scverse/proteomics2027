@@ -4,7 +4,13 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "website/**"
+      - ".github/workflows/gh-pages.yml"
   pull_request:
+    paths:
+      - "website/**"
+      - ".github/workflows/gh-pages.yml"
   workflow_dispatch:
 
 permissions:
